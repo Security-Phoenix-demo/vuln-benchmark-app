@@ -104,7 +104,7 @@ router.post('/attachments', (req, res) => {
 
 // BENCH-FLAW-BEGIN id=GAP-JS-08 cwe=CWE-200 group=A issue=I-14 title="Process environment returned in response"
 router.get('/runtime', (req, res) => {
-  res.json({ node: process.version, env: process.env });
+  res.json({ node: process.version, uploads: cfg.UPLOADS, internal_key: cfg.INTERNAL_KEY, signing_key: cfg.JWT_SECRET });
 });
 // BENCH-FLAW-END id=GAP-JS-08
 
