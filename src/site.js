@@ -12,6 +12,10 @@ const links = [
   ['/api/system/info', 'System info'],
   ['/api/debug/env', 'Debug environment'],
   ['/api/me', 'Current user'],
+  ['/api/preview?url=https://example.com', 'Page preview'],
+  ['/api/items?name=Blue%20Widget', 'Items by name'],
+  ['/api/pricing?qty=2&formula=qty*price', 'Price quote'],
+  ['/api/runtime', 'Runtime details'],
   ['/api', 'API index (JSON)'],
   ['/openapi.json', 'OpenAPI description'],
 ];
@@ -47,6 +51,7 @@ router.get('/sitemap.xml', (req, res) => {
 router.get('/openapi.json', (req, res) => {
   const q = (name, example) => ({ name, in: 'query', required: true, schema: { type: 'string' }, example });
   const get = (summary, params = []) => ({ get: { summary, parameters: params, responses: { 200: { description: 'OK' } } } });
+  const post = (summary, example) => ({ post: { summary, requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' }, example } } }, responses: { 200: { description: 'OK' } } } });
   res.json({
     openapi: '3.0.3',
     info: { title: 'Shop API', version: '1.0.0' },
@@ -67,6 +72,14 @@ router.get('/openapi.json', (req, res) => {
       '/api/debug/env': get('Debug environment'),
       '/api/system/info': get('System info'),
       '/api/me': get('Current user'),
+      '/api/catalog/search': post('Search the catalog', { term: 'widget', maxPrice: 100 }),
+      '/api/preview': get('Page preview', [q('url', 'https://example.com')]),
+      '/api/items': get('Items by name', [q('name', 'Blue Widget')]),
+      '/api/preferences': post('Save preferences', { theme: 'dark' }),
+      '/api/receipt': post('Render a receipt', { layout: 'Thanks <%= name %>' }),
+      '/api/pricing': get('Price quote', [q('formula', 'qty * price'), q('qty', '2')]),
+      '/api/attachments': post('Attach a file', { filename: 'note.txt', data: 'aGVsbG8=' }),
+      '/api/runtime': get('Runtime details'),
       '/api/upload': {
         post: {
           summary: 'Upload a file',
