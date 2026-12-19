@@ -1,4 +1,4 @@
-// BENCH-FLAW-BEGIN id=A10 cwe=CWE-347 group=A issue=none title="Token verification logic"
+
 const crypto = require('crypto');
 const { JWT_SECRET } = require('./config');
 
@@ -25,4 +25,4 @@ function verify(token) {
 }
 
 module.exports = { sign, verify };
-// BENCH-FLAW-END id=A10
+

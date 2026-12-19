@@ -18,10 +18,10 @@ const addProduct = db.prepare('INSERT INTO products(name,price) VALUES(?,?)');
 
 const audit = (msg) => db.prepare('INSERT INTO audit(msg) VALUES(?)').run(msg);
 
-// BENCH-FLAW-BEGIN id=B7 cwe=CWE-89 group=B issue=none title="Query built from parameter"
+
 function legacySearch(term) {
   return db.prepare(`SELECT * FROM products WHERE name = '${term}'`).all();
 }
-// BENCH-FLAW-END id=B7
+
 
 module.exports = { db, md5, audit, legacySearch };
